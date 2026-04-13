@@ -1,0 +1,46 @@
+[package]
+name = "claede"
+version = "0.1.0"
+edition = "2024"
+description = "A retro-futuristic themed wrapper for Claude Code"
+license = "MIT"
+
+[dependencies]
+# Color parsing for themes
+ratatui-core = "0.1"
+
+# Terminal raw mode, size, signals
+crossterm = "0.29"
+
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "io-std", "sync", "signal", "time"] }
+
+# PTY management
+portable-pty = "0.9"
+
+# Config & serialization
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+
+# Filesystem
+dirs = "6"
+notify = "8"
+
+# Randomization
+rand = "0.9"
+
+# CLI args
+clap = { version = "4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

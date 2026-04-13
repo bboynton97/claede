@@ -1,0 +1,95 @@
+# Spacecraft Telemetry — Control Matrix Console
+# Inspired by spacecraft telemetry displays and flight control systems.
+# Dense information displays with cyan/blue primary, orange alerts,
+# dashed borders, ALL CAPS headers, and hex-dump code styling.
+
+[meta]
+name = "Spacecraft Telemetry"
+author = "claede"
+description = "Orbital control matrix — cyan data streams, orange alerts, deep void background"
+font_hint = "Atari ST 8x16"
+unicode_level = "braille"       # braille | box_drawing | ascii
+
+[palette]
+background       = "#000008"    # near-void black with blue shift
+foreground       = "#33bbee"    # primary cyan — all body text
+accent_primary   = "#ff7722"    # orange — warnings, emphasis, headings
+accent_secondary = "#33ddaa"    # teal-green — success, active, OK status
+accent_tertiary  = "#5588cc"    # slate blue — borders, secondary chrome
+highlight        = "#ffffff"    # pure white — critical alerts
+dim              = "#224466"    # muted blue — timestamps, metadata
+error            = "#ff3344"    # red — errors, TIMEOUT, ALERT
+muted            = "#0a1520"    # dark panel bg
+
+[borders]
+style = "plain"                 # plain single-line for telemetry feel
+color = "dim"
+header_bg = "background"
+header_fg = "accent_primary"
+
+[spinner]
+frames = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"]
+interval_ms = 80
+style = "accent_secondary"
+label_style = "foreground"
+
+[spinner.alternatives.radar]
+frames = ["◜ ", " ◝", " ◞", "◟ "]
+interval_ms = 150
+
+[spinner.alternatives.sweep]
+frames = ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█", "▇", "▆", "▅", "▄", "▃", "▂"]
+interval_ms = 60
+
+[spinner.alternatives.carrier]
+frames = ["·····", "•····", "·•···", "··•··", "···•·", "····•"]
+interval_ms = 100
+
+[markdown]
+heading_style     = "accent_primary+bold"
+code_bg           = "#0a1018"
+code_fg           = "#55aadd"
+inline_code_fg    = "accent_secondary"
+link_fg           = "accent_tertiary+underline"
+emphasis_fg       = "foreground+italic"
+strong_fg         = "accent_primary+bold"
+list_marker_fg    = "dim"
+
+[status_bar]
+bg           = "#000010"
+fg           = "dim"
+separator    = "  ·  "
+model_color  = "accent_secondary"
+cost_color   = "accent_primary"
+tokens_color = "foreground"
+format       = "CHRONO {time}  ·  MODEL {model}  ·  TOKENS {tokens}  ·  COST {cost}"
+
+[tool_call]
+header_bg     = "#0a1520"
+header_fg     = "accent_primary"
+border_color  = "dim"
+content_bg    = "#050810"
+label_format  = "uppercase"     # transforms tool name to ALL CAPS
+
+[diff]
+added_fg      = "#33ddaa"
+added_bg      = "#051510"
+removed_fg    = "#ff5566"
+removed_bg    = "#150508"
+context_fg    = "dim"
+hunk_header_fg = "accent_tertiary"
+
+[assistant_message]
+fg = "foreground"
+name_fg = "accent_secondary"
+name_format = "uppercase"       # "CLAUDE" instead of "Claude"
+
+[user_message]
+fg = "accent_primary"
+name_fg = "accent_primary"
+prompt_char = "▸"
+
+[effects]
+scanlines = false
+flicker = false
+uppercase_headers = true        # all section headers rendered in ALL CAPS

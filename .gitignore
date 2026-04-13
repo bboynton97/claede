@@ -1,0 +1,10 @@
+/target
+
+# macOS
+.DS_Store
+
+# Editor scratch
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,118 @@
+# MAGI Control — NERV Operations Console
+# Inspired by Evangelion MAGI supercomputer displays.
+# Multi-color bordered panels, each subsystem gets its own accent color.
+# Dense component indices, harmonic graphs, biosignal strips.
+
+[meta]
+name = "MAGI Control"
+author = "claede"
+description = "NERV operations terminal — polychromatic panels, dense telemetry, decision boards"
+font_hint = "Atari ST 8x16"
+unicode_level = "braille"
+
+[palette]
+background       = "#0a0a14"    # deep navy-black
+foreground       = "#ccddee"    # cool white — body text
+accent_primary   = "#ff8800"    # orange — warnings, primary headers
+accent_secondary = "#00ee88"    # bright green — success, channel OK
+accent_tertiary  = "#cc55ff"    # magenta-violet — memory, harmonic
+highlight        = "#ffdd00"    # yellow — process index, component list
+dim              = "#445566"    # muted — borders, separators
+error            = "#ff3344"    # red-coral — disk pressure, alerts
+muted            = "#0d0d1a"    # panel interior bg
+cyan             = "#00ccff"    # cyan — biosignal, telemetry rack
+coral            = "#ff6655"    # coral-red — disk/temp panels
+
+[borders]
+style = "double"                # double-line borders for MAGI aesthetic
+color = "dim"
+header_bg = "accent_secondary"  # colored header bars
+header_fg = "background"
+
+# Per-component-type border colors (matched to image 2's polychromatic panels)
+[borders.overrides]
+tool_read     = "accent_secondary"   # green — file reads
+tool_write    = "accent_primary"     # orange — file writes
+tool_bash     = "cyan"               # cyan — shell commands
+tool_search   = "accent_tertiary"    # magenta — search/grep
+tool_edit     = "highlight"          # yellow — edit operations
+tool_diff     = "coral"              # coral — diffs
+thinking      = "accent_tertiary"    # magenta — thinking spinner
+
+[spinner]
+frames = ["▖", "▘", "▝", "▗"]
+interval_ms = 100
+style = "accent_tertiary"
+label_style = "foreground"
+
+[spinner.alternatives.magi]
+frames = ["CASPAR", "BALTHASAR", "MELCHIOR"]
+interval_ms = 800
+
+[spinner.alternatives.blocks]
+frames = ["██░░", "░██░", "░░██", "░░░█", "░░██", "░██░"]
+interval_ms = 120
+
+[spinner.alternatives.wave]
+frames = ["∿", "≈", "∿", "~"]
+interval_ms = 200
+
+[markdown]
+heading_style     = "highlight+bold"
+code_bg           = "#0d0d1a"
+code_fg           = "#88bbdd"
+inline_code_fg    = "cyan"
+link_fg           = "accent_tertiary+underline"
+emphasis_fg       = "foreground+italic"
+strong_fg         = "highlight+bold"
+list_marker_fg    = "accent_secondary"
+
+[status_bar]
+bg           = "#050510"
+fg           = "dim"
+separator    = " / "
+model_color  = "accent_secondary"
+cost_color   = "accent_primary"
+tokens_color = "foreground"
+format       = "DISK PRESSURE / AT {disk}%  ·  MODEL {model}  ·  TOKENS {tokens}  ·  COST {cost}  ·  CYCLE {uptime}S"
+
+[tool_call]
+header_bg     = "accent_secondary"
+header_fg     = "background"
+border_color  = "dim"
+content_bg    = "#080812"
+label_format  = "component_index"   # "CPU / CHANNEL MATRIX" style
+# When label_format = "component_index", headers render as:
+# "TOOL_TYPE / TOOL_NAME" with colored background bar + right-aligned status badge
+
+[tool_call.status_badge]
+# Right-aligned badge in tool call headers (like "DISK PRESSURE" in image 2)
+enabled = true
+bg = "error"
+fg = "highlight"
+content = "ACTIVE"
+
+[diff]
+added_fg      = "#00ee88"
+added_bg      = "#001a10"
+removed_fg    = "#ff5566"
+removed_bg    = "#1a0510"
+context_fg    = "dim"
+hunk_header_fg = "cyan"
+
+[assistant_message]
+fg = "foreground"
+name_fg = "accent_secondary"
+name_format = "default"
+
+[user_message]
+fg = "highlight"
+name_fg = "highlight"
+prompt_char = "▶"
+
+[effects]
+scanlines = false
+flicker = false
+uppercase_headers = true
+polychromatic_borders = true    # each tool call type gets a different border color
+component_numbering = true      # prefix tool calls with "01", "02", etc.

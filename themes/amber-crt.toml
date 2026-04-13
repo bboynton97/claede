@@ -1,0 +1,72 @@
+# Amber CRT — Classic Monochrome Terminal
+# Single-color amber phosphor on black. Peak nostalgia.
+# Inspired by IBM 5151, Wyse 50, ADM-3A.
+
+[meta]
+name = "Amber CRT"
+author = "claede"
+description = "Warm amber phosphor on black — the original terminal experience"
+font_hint = "IBM VGA 8x16"
+unicode_level = "ascii"
+
+[palette]
+background       = "#0a0800"
+foreground       = "#ffaa22"
+accent_primary   = "#ffcc44"
+accent_secondary = "#ff8800"
+accent_tertiary  = "#cc7700"
+highlight        = "#ffddaa"
+dim              = "#664400"
+error            = "#ff6600"
+muted            = "#0d0a00"
+
+[borders]
+style = "plain"
+color = "dim"
+header_bg = "background"
+header_fg = "accent_primary"
+
+[spinner]
+frames = ["_", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█", "▇", "▆", "▅", "▄", "▃", "▂", "▁"]
+interval_ms = 60
+style = "foreground"
+label_style = "foreground"
+
+[spinner.alternatives.cursor]
+frames = ["█", " "]
+interval_ms = 530
+
+[spinner.alternatives.pipe]
+frames = ["|", "/", "-", "\\"]
+interval_ms = 100
+
+[markdown]
+heading_style     = "accent_primary+bold"
+code_bg           = "#0d0a00"
+code_fg           = "#ffaa22"
+inline_code_fg    = "accent_secondary"
+
+[status_bar]
+bg           = "#0d0a00"
+fg           = "dim"
+separator    = " | "
+format       = "{model} | {tokens} tok | ${cost}"
+
+[tool_call]
+header_bg     = "dim"
+header_fg     = "highlight"
+border_color  = "dim"
+content_bg    = "#080600"
+label_format  = "default"
+
+[diff]
+added_fg      = "#ffcc44"
+added_bg      = "#1a1400"
+removed_fg    = "#ff6600"
+removed_bg    = "#1a0800"
+context_fg    = "dim"
+hunk_header_fg = "accent_tertiary"
+
+[effects]
+scanlines = true
+uppercase_headers = false

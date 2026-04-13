@@ -1,0 +1,75 @@
+# Synthwave — Neon Retrowave
+# Hot pink, electric cyan, chrome yellow on deep purple.
+# Miami Vice meets Tron.
+
+[meta]
+name = "Synthwave"
+author = "claede"
+description = "Neon retrowave — hot pink, electric cyan, chrome on purple void"
+font_hint = "Atari ST 8x16"
+unicode_level = "braille"
+
+[palette]
+background       = "#0d0221"
+foreground       = "#e0d0ff"
+accent_primary   = "#ff2975"    # hot pink
+accent_secondary = "#00ffff"    # electric cyan
+accent_tertiary  = "#ffdd00"    # chrome yellow
+highlight        = "#ffffff"
+dim              = "#3a1a5e"
+error            = "#ff0055"
+muted            = "#120330"
+
+[borders]
+style = "thick"
+color = "accent_primary"
+header_bg = "accent_primary"
+header_fg = "background"
+
+[spinner]
+frames = ["◆", "◇", "◆", "◇", "●", "○", "●", "○"]
+interval_ms = 100
+style = "accent_secondary"
+label_style = "accent_primary"
+
+[spinner.alternatives.wave]
+frames = ["~", "≈", "≋", "≈"]
+interval_ms = 150
+
+[spinner.alternatives.neon]
+frames = ["▰▱▱▱▱", "▰▰▱▱▱", "▰▰▰▱▱", "▰▰▰▰▱", "▰▰▰▰▰", "▱▰▰▰▰", "▱▱▰▰▰", "▱▱▱▰▰", "▱▱▱▱▰"]
+interval_ms = 80
+
+[markdown]
+heading_style     = "accent_primary+bold"
+code_bg           = "#120330"
+code_fg           = "accent_secondary"
+inline_code_fg    = "accent_tertiary"
+
+[status_bar]
+bg           = "#080118"
+fg           = "dim"
+separator    = " ▸ "
+model_color  = "accent_secondary"
+cost_color   = "accent_tertiary"
+format       = "▸ {model} ▸ {tokens} ▸ ${cost}"
+
+[tool_call]
+header_bg     = "accent_primary"
+header_fg     = "background"
+border_color  = "accent_secondary"
+content_bg    = "#0a0220"
+label_format  = "default"
+
+[diff]
+added_fg      = "#00ffff"
+added_bg      = "#001a1a"
+removed_fg    = "#ff2975"
+removed_bg    = "#1a0010"
+context_fg    = "dim"
+hunk_header_fg = "accent_tertiary"
+
+[effects]
+scanlines = false
+uppercase_headers = false
+polychromatic_borders = true

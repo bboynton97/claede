@@ -1,0 +1,67 @@
+# Phosphor Green — P1 Monitor
+# Green-on-black like early Apple II, VT100, or the Matrix.
+
+[meta]
+name = "Phosphor Green"
+author = "claede"
+description = "P1 phosphor green — the hacker's classic"
+font_hint = "Terminus"
+unicode_level = "box_drawing"
+
+[palette]
+background       = "#000800"
+foreground       = "#33ff33"
+accent_primary   = "#66ff66"
+accent_secondary = "#00cc00"
+accent_tertiary  = "#009900"
+highlight        = "#aaffaa"
+dim              = "#005500"
+error            = "#ff3333"
+muted            = "#001a00"
+
+[borders]
+style = "rounded"
+color = "accent_tertiary"
+header_bg = "background"
+header_fg = "accent_primary"
+
+[spinner]
+frames = ["|", "/", "-", "\\"]
+interval_ms = 100
+style = "foreground"
+label_style = "foreground"
+
+[spinner.alternatives.dots]
+frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+interval_ms = 80
+
+[markdown]
+heading_style     = "accent_primary+bold"
+code_bg           = "#001a00"
+code_fg           = "#33ff33"
+inline_code_fg    = "accent_secondary"
+
+[status_bar]
+bg           = "#001200"
+fg           = "dim"
+separator    = " :: "
+format       = "MODEL {model} :: TOKENS {tokens} :: COST ${cost}"
+
+[tool_call]
+header_bg     = "accent_tertiary"
+header_fg     = "highlight"
+border_color  = "accent_tertiary"
+content_bg    = "#000d00"
+label_format  = "default"
+
+[diff]
+added_fg      = "#66ff66"
+added_bg      = "#002200"
+removed_fg    = "#ff3333"
+removed_bg    = "#220000"
+context_fg    = "dim"
+hunk_header_fg = "accent_tertiary"
+
+[effects]
+scanlines = false
+uppercase_headers = false
